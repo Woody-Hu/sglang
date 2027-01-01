@@ -2598,6 +2598,9 @@ class Envs:
     # Decode: keep an int8 + UE8M0 block-32 copy of BF16 trunk linears (and the
     # LM head) and use a Triton GEMV for small batches.
     SGLANG_MISTRAL5_W8_DECODE = EnvBool(False)
+    # Decode: same copy at int4 (packed nibbles, bf16 block-32 step/zero).
+    # Takes precedence over SGLANG_MISTRAL5_W8_DECODE when both are enabled.
+    SGLANG_MISTRAL5_W4_DECODE = EnvBool(False)
     # MoE: use the BF16 router-gate GEMV for small batches.
     SGLANG_MISTRAL5_TRITON_GATE = EnvBool(False)
     # Gated DeltaProduct: use the fused single-token decode / variable-length

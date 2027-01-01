@@ -103,10 +103,10 @@ class Mistral5MxConfig(QuantizationConfig):
             if prefix != "lm_head":
                 from sglang.srt.layers.quantization.mistral5_fp8w import (
                     Mistral5Fp8wLinearMethod,
-                    fp8w_enabled,
+                    decode_weight_enabled,
                 )
 
-                if fp8w_enabled():
+                if decode_weight_enabled():
                     return Mistral5Fp8wLinearMethod(prefix)
             return UnquantizedLinearMethod()
         if isinstance(layer, FusedMoE):
